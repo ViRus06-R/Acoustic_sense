@@ -1,0 +1,1154 @@
+{
+  "run": "mx4ynrz1",
+  "at": "2026-12-01T17:19:34.720Z",
+  "results": [
+    {
+      "module": "Auth",
+      "check": "Sign in (valid) returns 200 and sets access + refresh cookies",
+      "result": "PASS",
+      "evidence": "HTTP 200 {\"ok\":true} |  Path=/; Expires=Tue, 01 Dec 2026 17:33:28 GMT; Max-Age=900; HttpOnly; SameSite=strict |  Path=/api/auth; HttpOnly; SameSite=strict",
+      "notes": ""
+    },
+    {
+      "module": "Auth",
+      "check": "Cookies are HttpOnly and SameSite=Strict; refresh cookie scoped to /api/auth",
+      "result": "PASS",
+      "evidence": " Path=/; Expires=Tue, 01 Dec 2026 17:33:28 GMT; Max-Age=900; HttpOnly; SameSite=strict ||  Path=/api/auth; HttpOnly; SameSite=strict",
+      "notes": ""
+    },
+    {
+      "module": "Auth",
+      "check": "Without Remember me the refresh cookie is a browser-session cookie",
+      "result": "PASS",
+      "evidence": " Path=/api/auth; HttpOnly; SameSite=strict",
+      "notes": ""
+    },
+    {
+      "module": "Auth",
+      "check": "Remember me: refresh cookie persists 30 days",
+      "result": "PASS",
+      "evidence": " Path=/api/auth; Expires=Thu, 31 Dec 2026 17:18:28 GMT; Max-Age=2592000; HttpOnly; SameSite=strict",
+      "notes": ""
+    },
+    {
+      "module": "Auth",
+      "check": "Invalid password -> 401 generic 'Invalid email or password.'",
+      "result": "PASS",
+      "evidence": "HTTP 401 {\"error\":\"Invalid email or password.\"}",
+      "notes": ""
+    },
+    {
+      "module": "Auth",
+      "check": "Unknown email -> identical response (no account enumeration)",
+      "result": "PASS",
+      "evidence": "HTTP 401 {\"error\":\"Invalid email or password.\"} vs HTTP 401 {\"error\":\"Invalid email or password.\"}",
+      "notes": ""
+    },
+    {
+      "module": "Auth",
+      "check": "Missing password -> 400 with field errors",
+      "result": "PASS",
+      "evidence": "HTTP 400 {\"error\":\"Please fix the highlighted fields.\",\"fields\":{\"password\":\"Invalid input: expected string, received undefined\"}}",
+      "notes": ""
+    },
+    {
+      "module": "Auth",
+      "check": "Disabled user with correct password -> 403 'Account disabled'",
+      "result": "PASS",
+      "evidence": "HTTP 403 {\"error\":\"Account disabled. Contact your administrator.\",\"code\":\"disabled\"}",
+      "notes": ""
+    },
+    {
+      "module": "Auth",
+      "check": "No token -> 401 on protected API",
+      "result": "PASS",
+      "evidence": "HTTP 401 {\"error\":\"Your session expired. Please sign in again.\",\"code\":\"token_expired\"}",
+      "notes": ""
+    },
+    {
+      "module": "Auth",
+      "check": "Refresh rotates the refresh token",
+      "result": "PASS",
+      "evidence": "HTTP 200 {\"ok\":true}",
+      "notes": ""
+    },
+    {
+      "module": "Auth",
+      "check": "Reuse of a rotated refresh token -> 401 and the whole family is revoked",
+      "result": "PASS",
+      "evidence": "thief HTTP 401 {\"error\":\"Please sign in again.\",\"code\":\"reuse\"} | owner refresh 401 | owner /me 401",
+      "notes": ""
+    },
+    {
+      "module": "Auth",
+      "check": "Refresh-token reuse is audited",
+      "result": "PASS",
+      "evidence": "audit_log auth.refresh_reuse_detected",
+      "notes": ""
+    },
+    {
+      "module": "Auth",
+      "check": "Sign out revokes the session (copied access token rejected)",
+      "result": "PASS",
+      "evidence": "HTTP 200 {\"ok\":true}",
+      "notes": ""
+    },
+    {
+      "module": "Users",
+      "check": "Add user (Admin) -> 201 and set-password email",
+      "result": "PASS",
+      "evidence": "HTTP 201 {\"id\":64,\"devMail\":\"dev-mail/2026-12-01T17-18-50-266Z-vfq45j.eml\"}",
+      "notes": ""
+    },
+    {
+      "module": "Auth",
+      "check": "Set-password link (new user) is valid and shows first name only",
+      "result": "PASS",
+      "evidence": "HTTP 200 {\"valid\":true,\"name\":\"QA\",\"email\":\"qa.tester.mx4ynrz1@acousticsense.local\"}",
+      "notes": ""
+    },
+    {
+      "module": "Auth",
+      "check": "Set password: weak password rejected with field message",
+      "result": "PASS",
+      "evidence": "HTTP 400 {\"error\":\"Password does not meet the policy.\",\"fields\":{\"password\":\"At least 10 characters\"}}",
+      "notes": ""
+    },
+    {
+      "module": "Auth",
+      "check": "Set password for new user -> 200, then sign in works",
+      "result": "PASS",
+      "evidence": "HTTP 200 {\"ok\":true}",
+      "notes": ""
+    },
+    {
+      "module": "Auth",
+      "check": "Set-password link is single use (410 used)",
+      "result": "PASS",
+      "evidence": "HTTP 410 {\"error\":\"This link is invalid or has already been used.\",\"reason\":\"used\"}",
+      "notes": ""
+    },
+    {
+      "module": "Auth",
+      "check": "Attempts-left warning only near the limit",
+      "result": "PASS",
+      "evidence": "-,-,2,1",
+      "notes": ""
+    },
+    {
+      "module": "Auth",
+      "check": "Lockout after 5 failures -> 423 with lockedUntil (correct password also refused)",
+      "result": "PASS",
+      "evidence": "HTTP 423 {\"error\":\"Account locked.\",\"lockedUntil\":\"2026-12-01T17:33:50.845Z\"} | then 423",
+      "notes": ""
+    },
+    {
+      "module": "Auth",
+      "check": "Admin unlock -> user can sign in again",
+      "result": "PASS",
+      "evidence": "HTTP 200 {\"ok\":true}",
+      "notes": ""
+    },
+    {
+      "module": "Auth",
+      "check": "Lockout and unlock are audited",
+      "result": "PASS",
+      "evidence": "audit auth.locked + user.unlocked",
+      "notes": ""
+    },
+    {
+      "module": "Auth",
+      "check": "Forgot password: identical generic response for known and unknown email",
+      "result": "PASS",
+      "evidence": "HTTP 200 {\"message\":\"If an account exists for that email, a reset link has been sent.\"} | HTTP 200 {\"message\":\"If an account exists for that email, a reset link has been sent.\"}",
+      "notes": ""
+    },
+    {
+      "module": "Auth",
+      "check": "Reset link expires after 1 hour; token stored only as sha256",
+      "result": "PASS",
+      "evidence": "ttl=3600s; raw token not found in DB",
+      "notes": ""
+    },
+    {
+      "module": "Auth",
+      "check": "Reset password -> 200 and all sessions revoked",
+      "result": "PASS",
+      "evidence": "HTTP 200 {\"ok\":true}",
+      "notes": ""
+    },
+    {
+      "module": "Auth",
+      "check": "Reset link single use (410 used)",
+      "result": "PASS",
+      "evidence": "HTTP 410 {\"error\":\"This link is invalid or has already been used.\",\"reason\":\"used\"}",
+      "notes": ""
+    },
+    {
+      "module": "Auth",
+      "check": "Expired reset link -> 410 expired",
+      "result": "PASS",
+      "evidence": "HTTP 410 {\"error\":\"This link has expired.\",\"reason\":\"expired\"}",
+      "notes": ""
+    },
+    {
+      "module": "Auth",
+      "check": "Tampered reset token -> 410 invalid",
+      "result": "PASS",
+      "evidence": "HTTP 410 {\"error\":\"This link is invalid or has already been used.\",\"reason\":\"invalid\"}",
+      "notes": ""
+    },
+    {
+      "module": "Auth",
+      "check": "Session list shows each device, current one marked",
+      "result": "PASS",
+      "evidence": "3 sessions",
+      "notes": ""
+    },
+    {
+      "module": "Auth",
+      "check": "Revoke one session -> that device gets 401, others keep working",
+      "result": "PASS",
+      "evidence": "HTTP 200 {\"ok\":true,\"current\":false}",
+      "notes": ""
+    },
+    {
+      "module": "Auth",
+      "check": "Cannot revoke another user's session (404)",
+      "result": "PASS",
+      "evidence": "DELETE other user's session id",
+      "notes": ""
+    },
+    {
+      "module": "Auth",
+      "check": "Change password: wrong current password -> 400",
+      "result": "PASS",
+      "evidence": "HTTP 400 {\"error\":\"Current password is incorrect.\",\"fields\":{\"current\":\"Current password is incorrect\"}}",
+      "notes": ""
+    },
+    {
+      "module": "Auth",
+      "check": "Change password -> 200, other sessions revoked, this one kept",
+      "result": "PASS",
+      "evidence": "HTTP 200 {\"ok\":true}",
+      "notes": ""
+    },
+    {
+      "module": "Sign-up",
+      "check": "Sign-up form bootstrap (mode, sites, form token)",
+      "result": "PASS",
+      "evidence": "HTTP 200 {\"mode\":\"request\",\"sites\":[{\"id\":2,\"name\":\"Taxila Pumping Station\"},{\"id\":1,\"name\":\"Wah Plant\"}],\"formToken\":\"eyJuIjoiVmhNa2JpU3AiLCJwIjoic2lnbnVwLWZvcm0iLCJpYX",
+      "notes": ""
+    },
+    {
+      "module": "Sign-up",
+      "check": "Request access -> 200; account is Viewer, pending_verification, no sites (role:'admin' in body ignored)",
+      "result": "PASS",
+      "evidence": "HTTP 200 {\"ok\":true,\"message\":\"Check your email to continue.\"} | db {\"id\":65,\"role\":\"viewer\",\"status\":\"pending_verification\"}",
+      "notes": ""
+    },
+    {
+      "module": "Sign-up",
+      "check": "Sign in before verifying -> 403 'Please verify your email'",
+      "result": "PASS",
+      "evidence": "HTTP 403 {\"error\":\"Please verify your email. We sent you a link when you requested access.\",\"code\":\"pending_verification\"}",
+      "notes": ""
+    },
+    {
+      "module": "Sign-up",
+      "check": "Email verification token -> 200, status pending_approval",
+      "result": "PASS",
+      "evidence": "HTTP 200 {\"ok\":true}",
+      "notes": ""
+    },
+    {
+      "module": "Sign-up",
+      "check": "Verification link is single use (410)",
+      "result": "PASS",
+      "evidence": "HTTP 410 {\"error\":\"This link is invalid or has already been used.\",\"reason\":\"used\"}",
+      "notes": ""
+    },
+    {
+      "module": "Sign-up",
+      "check": "Admins notified in-app of the new request",
+      "result": "PASS",
+      "evidence": "notifications row",
+      "notes": ""
+    },
+    {
+      "module": "Sign-up",
+      "check": "Verified but unapproved: 403 pending_approval + pending screen data, no session",
+      "result": "PASS",
+      "evidence": "HTTP 403 {\"error\":\"Your request is waiting for administrator approval.\",\"code\":\"pending_approval\"} | pending HTTP 200 {\"name\":\"Nadia\",\"status\":\"pending_approval\",\"submittedAt\":\"2026-12-01T17:18:55.499Z\",\"verifiedAt\":\"2026-12-01T17:18:55.731Z\"}",
+      "notes": ""
+    },
+    {
+      "module": "Sign-up",
+      "check": "Admin sees the request in Pending requests",
+      "result": "PASS",
+      "evidence": "waiting=1",
+      "notes": ""
+    },
+    {
+      "module": "Sign-up",
+      "check": "Pending requests API is Admin-only",
+      "result": "PASS",
+      "evidence": "engineer -> 403",
+      "notes": ""
+    },
+    {
+      "module": "Sign-up",
+      "check": "Approve without a site (non-admin role) -> 400",
+      "result": "PASS",
+      "evidence": "HTTP 400 {\"error\":\"Select at least one site.\",\"fields\":{\"siteIds\":\"Select at least one site\"}}",
+      "notes": ""
+    },
+    {
+      "module": "Sign-up",
+      "check": "Approve with role + sites -> new user signs in and sees only approved sites",
+      "result": "PASS",
+      "evidence": "HTTP 200 {\"ok\":true} | me sites [\"Wah Plant\"]",
+      "notes": ""
+    },
+    {
+      "module": "Sign-up",
+      "check": "Approved user gets 404 for other site's machine",
+      "result": "PASS",
+      "evidence": "GET /api/machines/19",
+      "notes": ""
+    },
+    {
+      "module": "Sign-up",
+      "check": "Reject -> polite email, sign in gives 403 'not approved'",
+      "result": "PASS",
+      "evidence": "HTTP 403 {\"error\":\"Your request was not approved.\",\"code\":\"rejected\"}",
+      "notes": ""
+    },
+    {
+      "module": "Sign-up",
+      "check": "Duplicate email -> byte-identical response to a new email",
+      "result": "PASS",
+      "evidence": "HTTP 200 {\"ok\":true,\"message\":\"Check your email to continue.\"} || HTTP 200 {\"ok\":true,\"message\":\"Check your email to continue.\"}",
+      "notes": ""
+    },
+    {
+      "module": "Sign-up",
+      "check": "Duplicate does not change the existing account",
+      "result": "PASS",
+      "evidence": "admin still signs in with old password",
+      "notes": ""
+    },
+    {
+      "module": "Sign-up",
+      "check": "Validation: bad name/email/ack -> 400 with field messages",
+      "result": "PASS",
+      "evidence": "HTTP 400 {\"error\":\"Please fix the highlighted fields.\",\"fields\":{\"name\":\"At least 2 characters\",\"email\":\"Enter a valid work email\",\"ack\":\"Please confirm you understand a",
+      "notes": ""
+    },
+    {
+      "module": "Sign-up",
+      "check": "Mode Off: sign-up API and /signup page return 404; link hidden (branding)",
+      "result": "PASS",
+      "evidence": "api 404, page 404",
+      "notes": ""
+    },
+    {
+      "module": "Sign-up",
+      "check": "Mode Invite only: no code -> 400, valid code -> 200, reused code -> 400",
+      "result": "PASS",
+      "evidence": "400/200/400",
+      "notes": ""
+    },
+    {
+      "module": "Sign-up",
+      "check": "Self-registration mode change is audited",
+      "result": "PASS",
+      "evidence": "2 audit rows",
+      "notes": ""
+    },
+    {
+      "module": "Users",
+      "check": "List users (Admin) excludes pending sign-ups",
+      "result": "PASS",
+      "evidence": "total=22",
+      "notes": ""
+    },
+    {
+      "module": "Users",
+      "check": "Users API: Engineer 403, Viewer 403, no token 401",
+      "result": "PASS",
+      "evidence": "403/403/401",
+      "notes": ""
+    },
+    {
+      "module": "Users",
+      "check": "Filters: role, search, status",
+      "result": "PASS",
+      "evidence": "viewers=5 q=faaiz:1 disabled=1",
+      "notes": ""
+    },
+    {
+      "module": "Users",
+      "check": "Add user validation: duplicate email 400, invalid fields 400 with field messages",
+      "result": "PASS",
+      "evidence": "HTTP 400 {\"error\":\"A user with this email already exists.\",\"fields\":{\"email\":\"Already in use\"}} | fields name,email,role,notifyVia",
+      "notes": ""
+    },
+    {
+      "module": "Users",
+      "check": "Edit user (name + sites) -> 200 and audited with old/new values",
+      "result": "PASS",
+      "evidence": "HTTP 200 {\"ok\":true}",
+      "notes": ""
+    },
+    {
+      "module": "Users",
+      "check": "Reset link (Admin) -> 200 and email written",
+      "result": "PASS",
+      "evidence": "HTTP 200 {\"ok\":true,\"devMail\":\"dev-mail/2026-12-01T17-19-10-769Z-fqtlaw.eml\"}",
+      "notes": ""
+    },
+    {
+      "module": "Users",
+      "check": "Disable -> 200, cannot sign in",
+      "result": "PASS",
+      "evidence": "HTTP 200 {\"ok\":true}",
+      "notes": ""
+    },
+    {
+      "module": "Users",
+      "check": "Enable -> 200",
+      "result": "PASS",
+      "evidence": "HTTP 200 {\"ok\":true}",
+      "notes": ""
+    },
+    {
+      "module": "Users",
+      "check": "Last-admin / self protection: cannot demote or disable yourself",
+      "result": "PASS",
+      "evidence": "HTTP 400 {\"error\":\"You cannot remove your own Admin role.\",\"fields\":{\"role\":\"You cannot remove your own Admin role.\"}} | HTTP 400 {\"error\":\"You cannot disable your own account.\",\"fields\":{\"status\":\"You cannot disable your own account.\"}}",
+      "notes": ""
+    },
+    {
+      "module": "Users",
+      "check": "Edit non-existent user -> 404",
+      "result": "PASS",
+      "evidence": "PATCH /api/users/999999",
+      "notes": ""
+    },
+    {
+      "module": "Users",
+      "check": "Audit log has an entry for each user action",
+      "result": "PASS",
+      "evidence": "auth.locked, auth.login, auth.login_blocked, auth.login_failed, auth.password_changed, auth.password_reset, auth.password_set, auth.reset_requested, auth.session_revoked, user.created, user.disabled, user.enabled, user.password_link_sent, user.unlocked, user.updated",
+      "notes": ""
+    },
+    {
+      "module": "Machines",
+      "check": "List (Admin) total equals DB count",
+      "result": "PASS",
+      "evidence": "api=24 db=24",
+      "notes": ""
+    },
+    {
+      "module": "Machines",
+      "check": "Engineer (Wah Plant) sees only own site",
+      "result": "PASS",
+      "evidence": "api=18 db(site1)=18",
+      "notes": ""
+    },
+    {
+      "module": "Machines",
+      "check": "Filter status=Warning",
+      "result": "PASS",
+      "evidence": "3 items: Warning,Warning,Warning",
+      "notes": ""
+    },
+    {
+      "module": "Machines",
+      "check": "Filter type=Pump",
+      "result": "PASS",
+      "evidence": "8 pumps",
+      "notes": ""
+    },
+    {
+      "module": "Machines",
+      "check": "Search by machine name and by node ID",
+      "result": "PASS",
+      "evidence": "name:1 node:1",
+      "notes": ""
+    },
+    {
+      "module": "Machines",
+      "check": "Sort by name",
+      "result": "PASS",
+      "evidence": "Compressor C-501, Compressor C-502, Compressor TX-C1, Conveyor CV-601",
+      "notes": ""
+    },
+    {
+      "module": "Machines",
+      "check": "Pagination (pageSize 5, page 2 continues page 1)",
+      "result": "PASS",
+      "evidence": "p2[0]=Fan F-201 expected Fan F-201",
+      "notes": ""
+    },
+    {
+      "module": "Machines",
+      "check": "Create machine -> 201",
+      "result": "PASS",
+      "evidence": "HTTP 201 {\"id\":38}",
+      "notes": ""
+    },
+    {
+      "module": "Machines",
+      "check": "Unique name per site (case-insensitive) -> 400",
+      "result": "PASS",
+      "evidence": "HTTP 400 {\"error\":\"Please fix the highlighted fields.\",\"fields\":{\"name\":\"A machine with this name already exists at this site\"}}",
+      "notes": ""
+    },
+    {
+      "module": "Machines",
+      "check": "Same name at another site is allowed",
+      "result": "PASS",
+      "evidence": "HTTP 201 {\"id\":39}",
+      "notes": ""
+    },
+    {
+      "module": "Machines",
+      "check": "One node per machine: assigning a node that already has a machine -> 400",
+      "result": "PASS",
+      "evidence": "HTTP 400 {\"error\":\"Please fix the highlighted fields.\",\"fields\":{\"nodeId\":\"This node is already assigned to another machine\"}}",
+      "notes": ""
+    },
+    {
+      "module": "Machines",
+      "check": "Validation errors -> 400 with field messages",
+      "result": "PASS",
+      "evidence": "HTTP 400 {\"error\":\"Please fix the highlighted fields.\",\"fields\":{\"name\":\"At least 2 characters\",\"type\":\"Invalid option: expected one of \\\"Pump\\\"|\\\"Fan\\\"|\\\"Motor\\\"|\\\"Gear",
+      "notes": ""
+    },
+    {
+      "module": "Machines",
+      "check": "Edit machine -> 200",
+      "result": "PASS",
+      "evidence": "HTTP 200 {\"ok\":true}",
+      "notes": ""
+    },
+    {
+      "module": "Machines",
+      "check": "Detail returns stored text unchanged (rendered escaped by React)",
+      "result": "PASS",
+      "evidence": "HTTP 200 {\"id\":38,\"name\":\"QA Pump mx4ynrz1 B\",\"type\":\"Pump\",\"notes\":\"edited\",\"site\":{\"id\":1,\"name\":\"Wah Plant\"},\"line\":null,\"node\":null,\"status\":\"Offline\",\"score\":null,\"",
+      "notes": ""
+    },
+    {
+      "module": "Machines",
+      "check": "Viewer cannot create (403); no token 401",
+      "result": "PASS",
+      "evidence": "403/401",
+      "notes": ""
+    },
+    {
+      "module": "Machines",
+      "check": "Other site's machine -> 404 (IDOR)",
+      "result": "PASS",
+      "evidence": "GET /api/machines/19",
+      "notes": ""
+    },
+    {
+      "module": "Machines",
+      "check": "Non-existent / malformed id -> 404",
+      "result": "PASS",
+      "evidence": "999999 / abc",
+      "notes": ""
+    },
+    {
+      "module": "Machines",
+      "check": "Archive machine -> 200 and it disappears from the list",
+      "result": "PASS",
+      "evidence": "HTTP 200 {\"ok\":true}",
+      "notes": ""
+    },
+    {
+      "module": "Machines",
+      "check": "Machine create/edit/archive audited",
+      "result": "PASS",
+      "evidence": "3 distinct actions",
+      "notes": ""
+    },
+    {
+      "module": "Nodes",
+      "check": "List KPIs: total and pending equal DB; online + offline = total",
+      "result": "PASS",
+      "evidence": "{\"total\":24,\"online\":23,\"offline\":1,\"pending\":0,\"outdated\":3}",
+      "notes": ""
+    },
+    {
+      "module": "Nodes",
+      "check": "Firmware-outdated KPI matches nodes below latest version",
+      "result": "PASS",
+      "evidence": "outdated=3 latest=v1.2.0 [{\"firmware\":\"v1.1.4\",\"n\":2},{\"firmware\":\"v1.1.3\",\"n\":1},{\"firmware\":\"v1.2.0\",\"n\":21}]",
+      "notes": ""
+    },
+    {
+      "module": "Nodes",
+      "check": "Status derivation: Offline exactly for nodes without heartbeat for > timeout",
+      "result": "PASS",
+      "evidence": "db stale=AS-N-019 api offline=AS-N-019",
+      "notes": ""
+    },
+    {
+      "module": "Nodes",
+      "check": "Detail -> 200 with config, topics, recent events",
+      "result": "PASS",
+      "evidence": "HTTP 200 {\"id\":\"AS-N-007\",\"machine\":{\"id\":7,\"name\":\"Pump P-101\"},\"site\":{\"id\":1,\"name\":\"Wah Plant\",\"slug\":\"wah-plant\"},\"line\":{\"id\":1,\"name\":\"Line A\"},\"status\":\"Online\",",
+      "notes": ""
+    },
+    {
+      "module": "Nodes",
+      "check": "Other site's node -> 404; unknown -> 404",
+      "result": "PASS",
+      "evidence": "AS-N-019",
+      "notes": ""
+    },
+    {
+      "module": "Nodes",
+      "check": "Register node -> 201, credentials shown once, only a hash stored",
+      "result": "PASS",
+      "evidence": "AS-N-028 hash $7$101$wEWNO...",
+      "notes": ""
+    },
+    {
+      "module": "Nodes",
+      "check": "Register: duplicate ID and machine-with-node -> 400",
+      "result": "PASS",
+      "evidence": "dup id / machine already has node",
+      "notes": ""
+    },
+    {
+      "module": "Nodes",
+      "check": "Register: Engineer 403, bad ID pattern 400",
+      "result": "PASS",
+      "evidence": "403/400",
+      "notes": ""
+    },
+    {
+      "module": "Nodes",
+      "check": "Config edit (Engineer) -> 200; invalid -> 400 with fields; Viewer 403",
+      "result": "PASS",
+      "evidence": "HTTP 200 {\"ok\":true} | HTTP 400 {\"error\":\"Please fix the highlighted fields.\",\"fields\":{\"threshold\":\"Must be > 0\",\"persistence\":\"Min 1\",\"heartbeatInterval\":\"Min 1 s\"}}",
+      "notes": ""
+    },
+    {
+      "module": "Nodes",
+      "check": "Recalibration request sets the flag",
+      "result": "PASS",
+      "evidence": "HTTP 200 {\"ok\":true,\"requestedAt\":\"2026-12-01T17:19:12.428Z\"}",
+      "notes": ""
+    },
+    {
+      "module": "Nodes",
+      "check": "Rotate credentials -> new password, new hash; Engineer 403",
+      "result": "PASS",
+      "evidence": "HTTP 200 {\"credentials\":{\"username\":\"AS-N-028\",\"password\":\"ES2JyaTdorYTxSC14fWjmhbo\"},\"topics\":{\"alert\":\"acousticsense/wah-plant/AS-N-028/alert\",\"telemetry\":\"acousticsen",
+      "notes": ""
+    },
+    {
+      "module": "Nodes",
+      "check": "Decommission -> 200, node gone (404), machine released, credentials removed",
+      "result": "PASS",
+      "evidence": "HTTP 200 {\"ok\":true}",
+      "notes": ""
+    },
+    {
+      "module": "Nodes",
+      "check": "RSSI values present for bucket display (buckets unit-tested in tests/domain.test.ts)",
+      "result": "PASS",
+      "evidence": "rssi sample -52,-61,-63,-49,-67,-74",
+      "notes": ""
+    },
+    {
+      "module": "Nodes",
+      "check": "Node actions audited",
+      "result": "PASS",
+      "evidence": "registered, config, recalibration, rotated, decommissioned",
+      "notes": ""
+    },
+    {
+      "module": "Alerts",
+      "check": "List with status filter",
+      "result": "PASS",
+      "evidence": "6 open",
+      "notes": ""
+    },
+    {
+      "module": "Alerts",
+      "check": "Severity filter + 30-day range total equals DB",
+      "result": "PASS",
+      "evidence": "api=54 db=54",
+      "notes": ""
+    },
+    {
+      "module": "Alerts",
+      "check": "Detail -> 200 (Engineer, own site)",
+      "result": "PASS",
+      "evidence": "HTTP 200 {\"id\":165,\"severity\":\"Warning\",\"status\":\"Open\",\"score\":0.05726,\"threshold\":0.039,\"windows\":10,\"detectedAt\":\"2026-12-01T17:08:37.353Z\",\"lastEventAt\":\"2026-12-01T",
+      "notes": ""
+    },
+    {
+      "module": "Alerts",
+      "check": "Other site's alert -> 404 (detail and actions); unknown -> 404",
+      "result": "PASS",
+      "evidence": "alert 3",
+      "notes": ""
+    },
+    {
+      "module": "Alerts",
+      "check": "Viewer cannot acknowledge/resolve (403)",
+      "result": "PASS",
+      "evidence": "403/403",
+      "notes": ""
+    },
+    {
+      "module": "Alerts",
+      "check": "Assign to an ineligible user (Viewer) -> 400",
+      "result": "PASS",
+      "evidence": "viewer not eligible",
+      "notes": ""
+    },
+    {
+      "module": "Alerts",
+      "check": "Assign -> 200 and assignee notified",
+      "result": "PASS",
+      "evidence": "HTTP 200 {\"ok\":true,\"assignee\":{\"id\":2,\"name\":\"Faaiz Khan\"}}",
+      "notes": ""
+    },
+    {
+      "module": "Alerts",
+      "check": "Acknowledge Open -> 200; acknowledging again -> 400",
+      "result": "PASS",
+      "evidence": "200/HTTP 400 {\"error\":\"Only open alerts can be acknowledged.\"}",
+      "notes": ""
+    },
+    {
+      "module": "Alerts",
+      "check": "Resolve without 'Action taken' -> 400 'Action taken is required'",
+      "result": "PASS",
+      "evidence": "HTTP 400 {\"error\":\"Please fix the highlighted fields.\",\"fields\":{\"actionTaken\":\"Action taken is required\"}}",
+      "notes": ""
+    },
+    {
+      "module": "Alerts",
+      "check": "Resolve with maintenance record -> 200, Resolved, fields stored verbatim",
+      "result": "PASS",
+      "evidence": "{\"status\":\"Resolved\",\"action_taken\":\"Bearing lubricated\",\"downtime_min\":25,\"notes\":\"Lubricated, checked \\\"coupling\\\"; =1+1 <script>alert(1)</script> mx4ynrz1\"}",
+      "notes": ""
+    },
+    {
+      "module": "Alerts",
+      "check": "Resolved alert cannot be acted on again (400)",
+      "result": "PASS",
+      "evidence": "400/400",
+      "notes": ""
+    },
+    {
+      "module": "Alerts",
+      "check": "Audit trail: assigned, acknowledged, resolved",
+      "result": "PASS",
+      "evidence": "alert.assigned > alert.acknowledged > alert.resolved",
+      "notes": ""
+    },
+    {
+      "module": "Alerts",
+      "check": "Detail shows activity history",
+      "result": "PASS",
+      "evidence": "3 history items",
+      "notes": ""
+    },
+    {
+      "module": "Alerts",
+      "check": "Alerts CSV export (Engineer) with BOM; Viewer 403",
+      "result": "PASS",
+      "evidence": "129 rows",
+      "notes": ""
+    },
+    {
+      "module": "Dashboard",
+      "check": "KPI counts equal the machine list (same moment)",
+      "result": "PASS",
+      "evidence": "kpi {\"monitored\":25,\"healthy\":19,\"warning\":3,\"anomaly\":1,\"offline\":2} list {\"Normal\":19,\"Warning\":3,\"Anomaly\":1,\"Offline\":2}",
+      "notes": ""
+    },
+    {
+      "module": "Dashboard",
+      "check": "KPI counts equal machines.status in the DB",
+      "result": "PASS",
+      "evidence": "db {\"Anomaly\":1,\"Warning\":3,\"Offline\":2,\"Normal\":19}",
+      "notes": ""
+    },
+    {
+      "module": "Dashboard",
+      "check": "Recent alerts = 6 newest by detection time",
+      "result": "PASS",
+      "evidence": "api 166,165,164,163,162,161 db 166,165,164,163,162,161",
+      "notes": ""
+    },
+    {
+      "module": "Dashboard",
+      "check": "24 h fleet chart has data points",
+      "result": "PASS",
+      "evidence": "144 points",
+      "notes": ""
+    },
+    {
+      "module": "Dashboard",
+      "check": "Engineer dashboard scoped to own site",
+      "result": "PASS",
+      "evidence": "monitored=19",
+      "notes": ""
+    },
+    {
+      "module": "Reports",
+      "check": "Report 'alerts' (30 days) -> 200 with summary, columns, rows",
+      "result": "PASS",
+      "evidence": "Alert summary: 166 rows in 47 ms",
+      "notes": ""
+    },
+    {
+      "module": "Reports",
+      "check": "Report 'health' (30 days) -> 200 with summary, columns, rows",
+      "result": "PASS",
+      "evidence": "Machine health: 24 rows in 690 ms",
+      "notes": ""
+    },
+    {
+      "module": "Reports",
+      "check": "Report 'downtime' (30 days) -> 200 with summary, columns, rows",
+      "result": "PASS",
+      "evidence": "Downtime and maintenance: 118 rows in 27 ms",
+      "notes": ""
+    },
+    {
+      "module": "Reports",
+      "check": "Report 'availability' (30 days) -> 200 with summary, columns, rows",
+      "result": "PASS",
+      "evidence": "Node availability: 24 rows in 245 ms",
+      "notes": ""
+    },
+    {
+      "module": "Reports",
+      "check": "Alert summary row count equals SQL count for the range",
+      "result": "PASS",
+      "evidence": "report=166 sql=166",
+      "notes": ""
+    },
+    {
+      "module": "Reports",
+      "check": "Severity filter total equals SQL",
+      "result": "PASS",
+      "evidence": "report=54 sql=54",
+      "notes": ""
+    },
+    {
+      "module": "Reports",
+      "check": "Site scope total equals SQL",
+      "result": "PASS",
+      "evidence": "report=37 sql=37",
+      "notes": ""
+    },
+    {
+      "module": "Reports",
+      "check": "Engineer asking for another site's report gets no rows from it",
+      "result": "PASS",
+      "evidence": "rows=0",
+      "notes": ""
+    },
+    {
+      "module": "Reports",
+      "check": "MTTA/MTTR shown in summary",
+      "result": "PASS",
+      "evidence": "[{\"label\":\"Alerts\",\"value\":\"166\"},{\"label\":\"Anomaly\",\"value\":\"54\",\"tone\":\"danger\"},{\"label\":\"Warning\",\"value\":\"70\",\"tone\":\"warning\"},{\"label\":\"Offline\",\"value\":\"42\",\"tone\":\"offline\"},{\"label\":\"Open / ",
+      "notes": ""
+    },
+    {
+      "module": "Reports",
+      "check": "Invalid range / type -> 400 with messages",
+      "result": "PASS",
+      "evidence": "HTTP 400 {\"error\":\"The start date must be before the end date.\",\"fields\":{\"from\":\"Must be before the end date\"}} | HTTP 400 {\"error\":\"Please fix the highlighted fields.\",\"fields\":{\"type\":\"Invalid option: expected one of \\\"alerts\\\"|\\\"health\\\"|\\\"downtime\\\"|\\\"availability\\\"\",\"from\":\"Inv",
+      "notes": ""
+    },
+    {
+      "module": "Reports",
+      "check": "CSV export: UTF-8 BOM, header row, all rows (equals SQL count)",
+      "result": "PASS",
+      "evidence": "rows=166 sql=166; header: Alert,Detected,Machine,Node,Severity,Score,Threshold,Status,Time to ack. (min),Time to resolve (min)",
+      "notes": ""
+    },
+    {
+      "module": "Reports",
+      "check": "CSV escaping (alerts export): quotes doubled, fields with commas quoted, text kept verbatim",
+      "result": "PASS",
+      "evidence": "A-2345,2026-12-01T22:08:37+05:00,Motor M-304,AS-N-017,Wah Plant,Line B,Warning,0.05726,0.039,184,Offline log sync,Resolved,Faaiz Khan,2026-12-01T22:19:13+05:00,2026-12-01T22:19:13+05:00,Faaiz Khan,Bearing lubricated,25,\"Grease, 6205-2RS\",\"Lubricated, checked \"",
+      "notes": "Leading-formula neutralisation (=,+,-,@) is covered by tests/reports-csv.test.ts"
+    },
+    {
+      "module": "Reports",
+      "check": "Report CSV: Viewer 403, no token 401",
+      "result": "PASS",
+      "evidence": "403/401",
+      "notes": ""
+    },
+    {
+      "module": "Settings",
+      "check": "Settings: Admin 200, Engineer 403, Viewer 403, no token 401",
+      "result": "PASS",
+      "evidence": "200/403/403/401",
+      "notes": ""
+    },
+    {
+      "module": "Settings",
+      "check": "Tab 'general': save, reload, audit (old/new), validation 400, Engineer 403",
+      "result": "PASS",
+      "evidence": "save 200, reload true, audit {\"ip\":\"10.55.0.10\",\"orgName\":{\"new\":\"Acoustic Sense QA mx4ynrz1\",\"old\":\"Acoustic, bad 400 {\"timezone\":\"Unknown timezone\"}, eng 403",
+      "notes": ""
+    },
+    {
+      "module": "Settings",
+      "check": "Tab 'detection': save, reload, audit (old/new), validation 400, Engineer 403",
+      "result": "PASS",
+      "evidence": "save 200, reload true, audit {\"ip\":\"10.55.0.10\",\"persistenceWindows\":{\"new\":10,\"old\":9}}, bad 400 {\"persistenceWindows\":\"Min 1\"}, eng 403",
+      "notes": ""
+    },
+    {
+      "module": "Settings",
+      "check": "Tab 'notifications': save, reload, audit (old/new), validation 400, Engineer 403",
+      "result": "PASS",
+      "evidence": "save 200, reload true, audit {\"ip\":\"10.55.0.10\",\"escalation\":{\"new\":{\"enabled\":true,\"minutes\":45},\"old\":{\"ena, bad 400 {\"quietHours.start\":\"Use HH:MM (24 h)\"}, eng 403",
+      "notes": ""
+    },
+    {
+      "module": "Settings",
+      "check": "Tab 'security': save, reload, audit (old/new), validation 400, Engineer 403",
+      "result": "PASS",
+      "evidence": "save 200, reload true, audit {\"ip\":\"10.55.0.10\",\"lockoutMinutes\":{\"new\":20,\"old\":15}}, bad 400 {\"minLength\":\"Min 10\"}, eng 403",
+      "notes": ""
+    },
+    {
+      "module": "Settings",
+      "check": "Tab 'broker': save, reload, audit (old/new), validation 400, Engineer 403",
+      "result": "PASS",
+      "evidence": "save 200, reload true, audit {\"ip\":\"10.55.0.10\",\"qosAlerts\":{\"new\":2,\"old\":1}}, bad 400 {\"host\":\"Hostname or IP only\"}, eng 403",
+      "notes": ""
+    },
+    {
+      "module": "Settings",
+      "check": "Tab 'retention': save, reload, audit (old/new), validation 400, Engineer 403",
+      "result": "PASS",
+      "evidence": "save 200, reload true, audit {\"ip\":\"10.55.0.10\",\"telemetryDays\":{\"new\":120,\"old\":90}}, bad 400 {\"telemetryDays\":\"Min 7 days\"}, eng 403",
+      "notes": ""
+    },
+    {
+      "module": "Settings",
+      "check": "Tab 'Sites and lines': add site, add line, duplicate line 400, rename, archive; site with machines cannot be archived",
+      "result": "PASS",
+      "evidence": "201/201/400/200/200/200/busy:400",
+      "notes": ""
+    },
+    {
+      "module": "Settings",
+      "check": "Sites API mutations Admin-only",
+      "result": "PASS",
+      "evidence": "engineer 403",
+      "notes": ""
+    },
+    {
+      "module": "Settings",
+      "check": "Broker status endpoint reports connected",
+      "result": "PASS",
+      "evidence": "{\"status\":\"connected\",\"uptimeSec\":0,\"since\":1796145555771,\"connectedNodes\":23,\"messagesPerMin\":146,\"lastError\":\"\",\"host\":\"127.0.0.1\",\"port\":1883,\"tls\":false}",
+      "notes": ""
+    },
+    {
+      "module": "Notifications",
+      "check": "Unread count endpoint",
+      "result": "PASS",
+      "evidence": "eng unread=5 viewer unread=27",
+      "notes": ""
+    },
+    {
+      "module": "Notifications",
+      "check": "Mark one read: own count -1, other user unchanged",
+      "result": "PASS",
+      "evidence": "eng 5->4, viewer 27->27",
+      "notes": ""
+    },
+    {
+      "module": "Notifications",
+      "check": "Cannot mark someone else's notification",
+      "result": "PASS",
+      "evidence": "viewer POST eng id: no change",
+      "notes": ""
+    },
+    {
+      "module": "Notifications",
+      "check": "Mark all read -> 0",
+      "result": "PASS",
+      "evidence": "HTTP 200 {\"ok\":true}",
+      "notes": ""
+    },
+    {
+      "module": "Notifications",
+      "check": "Severity rule: Warning with in-app OFF creates the alert but no notifications",
+      "result": "PASS",
+      "evidence": "alert 167 notifications=0",
+      "notes": ""
+    },
+    {
+      "module": "Notifications",
+      "check": "Severity rule: upgrade to Anomaly notifies every active user with access to the site",
+      "result": "PASS",
+      "evidence": "alert 167 Anomaly: 17 notifications, 17 eligible users",
+      "notes": ""
+    },
+    {
+      "module": "Notifications",
+      "check": "User preference: email sent to users who chose email, not to Push-only users",
+      "result": "PASS",
+      "evidence": "email users 16/16; push-only mailed 0/1",
+      "notes": ""
+    },
+    {
+      "module": "MQTT pipeline",
+      "check": "Duplicates: same node_id + seq sent 3 times -> stored once",
+      "result": "PASS",
+      "evidence": "rows=1",
+      "notes": ""
+    },
+    {
+      "module": "MQTT pipeline",
+      "check": "Invalid payload and topic/node_id mismatch are rejected (nothing stored)",
+      "result": "PASS",
+      "evidence": "rows=0",
+      "notes": ""
+    },
+    {
+      "module": "MQTT pipeline",
+      "check": "Late (buffered) telemetry is stored at its original event_time",
+      "result": "PASS",
+      "evidence": "{\"event_time\":\"2026-12-01T17:09:25.619Z\",\"received_at\":\"2026-12-01T17:19:25.622Z\"}",
+      "notes": ""
+    },
+    {
+      "module": "MQTT pipeline",
+      "check": "Contract: event_time as Unix seconds accepted; optional fields may be omitted",
+      "result": "PASS",
+      "evidence": "unix seconds + minimal fields",
+      "notes": ""
+    },
+    {
+      "module": "Security",
+      "check": "Passwords hashed (argon2id/bcrypt), no plaintext demo password",
+      "result": "PASS",
+      "evidence": "37 hashes, prefixes $argon2id,$2b$11$u2,$2b$11$JW,$2b$11$Ke",
+      "notes": ""
+    },
+    {
+      "module": "Security",
+      "check": "Refresh tokens and email tokens stored as sha256 hex",
+      "result": "PASS",
+      "evidence": "50 refresh rows checked",
+      "notes": ""
+    },
+    {
+      "module": "Security",
+      "check": "Security headers on pages (CSP, nosniff, frame DENY, referrer, permissions)",
+      "result": "PASS",
+      "evidence": "{\"content-security-policy\":\"default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'\",\"x-content-type-op",
+      "notes": ""
+    },
+    {
+      "module": "Security",
+      "check": "No X-Powered-By header",
+      "result": "PASS",
+      "evidence": "null",
+      "notes": ""
+    },
+    {
+      "module": "Security",
+      "check": "API responses not cacheable (Cache-Control: no-store)",
+      "result": "PASS",
+      "evidence": "no-store",
+      "notes": ""
+    },
+    {
+      "module": "Security",
+      "check": "CORS: preflight from foreign origin 403, own origin 204",
+      "result": "PASS",
+      "evidence": "evil 403, self 204",
+      "notes": ""
+    },
+    {
+      "module": "Security",
+      "check": "CSRF: cross-origin POST 403; POST without custom header 403",
+      "result": "PASS",
+      "evidence": "403/403",
+      "notes": ""
+    },
+    {
+      "module": "Security",
+      "check": "Body size limit -> 413",
+      "result": "PASS",
+      "evidence": "HTTP 413 {\"error\":\"Request body too large\"}",
+      "notes": ""
+    },
+    {
+      "module": "Security",
+      "check": "SQL injection strings in search fields are treated as text",
+      "result": "PASS",
+      "evidence": "users=0 alerts=200 machines=0",
+      "notes": ""
+    },
+    {
+      "module": "Security",
+      "check": "XSS string in a name is stored as plain text (React escapes on render; see e2e)",
+      "result": "PASS",
+      "evidence": "stored: Hamza <script>alert('x')</script>",
+      "notes": ""
+    },
+    {
+      "module": "Security",
+      "check": "No secrets in API responses (password hashes, token hashes, MQTT hashes, AUTH_SECRET)",
+      "result": "PASS",
+      "evidence": "scanned /me, /users, /nodes, /settings",
+      "notes": ""
+    },
+    {
+      "module": "Security",
+      "check": "Sign-in rate limit per IP -> 429 after 30 attempts",
+      "result": "PASS",
+      "evidence": "1 x 429 in 31 attempts",
+      "notes": ""
+    },
+    {
+      "module": "Security",
+      "check": "Forgot-password rate limit -> 429 on the 6th request",
+      "result": "PASS",
+      "evidence": "1 x 429",
+      "notes": ""
+    },
+    {
+      "module": "Security",
+      "check": "Sign-up rate limit -> 429 on the 6th request from one IP",
+      "result": "PASS",
+      "evidence": "200,200,200,200,200,429",
+      "notes": ""
+    },
+    {
+      "module": "Security",
+      "check": "Per-IP limits trust X-Forwarded-For (bypassable without a reverse proxy)",
+      "result": "FAIL-open",
+      "evidence": "forged XFF requests accepted: 3/3 after the per-IP limit",
+      "notes": "Deploy behind a proxy that overwrites X-Forwarded-For; per-email and global limits still apply"
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "base": "http://localhost:3100",
+  "at": "2026-12-01T17:18:21.133Z",
+  "api": [
+    {
+      "endpoint": "GET /api/dashboard",
+      "status": 200,
+      "medianMs": 61,
+      "maxMs": 77
+    },
+    {
+      "endpoint": "GET /api/machines?pageSize=200",
+      "status": 200,
+      "medianMs": 26,
+      "maxMs": 31
+    },
+    {
+      "endpoint": "GET /api/alerts?range=30&pageSize=25",
+      "status": 200,
+      "medianMs": 14,
+      "maxMs": 16
+    },
+    {
+      "endpoint": "GET /api/alerts?range=all&pageSize=100",
+      "status": 200,
+      "medianMs": 16,
+      "maxMs": 16
+    },
+    {
+      "endpoint": "GET /api/nodes",
+      "status": 200,
+      "medianMs": 6,
+      "maxMs": 8
+    },
+    {
+      "endpoint": "GET /api/nodes/AS-N-007",
+      "status": 200,
+      "medianMs": 13,
+      "maxMs": 14
+    },
+    {
+      "endpoint": "GET /api/nodes/AS-N-007/heartbeats?range=30d",
+      "status": 200,
+      "medianMs": 14,
+      "maxMs": 15
+    },
+    {
+      "endpoint": "GET /api/nodes/AS-N-007/rssi?range=30d",
+      "status": 200,
+      "medianMs": 21,
+      "maxMs": 22
+    },
+    {
+      "endpoint": "GET /api/machines/1",
+      "status": 200,
+      "medianMs": 10,
+      "maxMs": 11
+    },
+    {
+      "endpoint": "GET /api/machines/1/series?range=30d",
+      "status": 200,
+      "medianMs": 24,
+      "maxMs": 24
+    },
+    {
+      "endpoint": "GET /api/machines/1/series?range=24h",
+      "status": 200,
+      "medianMs": 8,
+      "maxMs": 12
+    },
+    {
+      "endpoint": "GET /api/system/status",
+      "status": 200,
+      "medianMs": 7,
+      "maxMs": 8
+    },
+    {
+      "endpoint": "GET /api/notifications",
+      "status": 200,
+      "medianMs": 7,
+      "maxMs": 7
+    },
+    {
+      "endpoint": "GET /api/audit?days=30",
+      "status": 200,
+      "medianMs": 8,
+      "maxMs": 9
+    },
+    {
+      "endpoint": "GET /api/users",
+      "status": 200,
+      "medianMs": 8,
+      "maxMs": 8
+    },
+    {
+      "endpoint": "POST /api/reports/preview (alerts)",
+      "status": 200,
+      "medianMs": 11,
+      "maxMs": 12
+    },
+    {
+      "endpoint": "POST /api/reports/preview (health)",
+      "status": 200,
+      "medianMs": 789,
+      "maxMs": 796
+    },
+    {
+      "endpoint": "POST /api/reports/preview (downtime)",
+      "status": 200,
+      "medianMs": 9,
+      "maxMs": 10
+    },
+    {
+      "endpoint": "POST /api/reports/preview (availability)",
+      "status": 200,
+      "medianMs": 267,
+      "maxMs": 275
+    },
+    {
+      "endpoint": "GET /api/reports/export.csv?type=health&from=2026-11-01T17%3A18%3A05.425Z&to=2026-12-01T17%3A18%3A05.425Z",
+      "status": 200,
+      "medianMs": 778,
+      "maxMs": 888
+    }
+  ],
+  "dashboard": {
+    "runsMs": [
+      508,
+      458,
+      455,
+      460
+    ],
+    "medianMs": 458
+  }
+}

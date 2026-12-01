@@ -1,0 +1,235 @@
+{
+  "Signed-out visitor: sign-in page > sign in page renders with all controls": {
+    "issues": [],
+    "unexpected": []
+  },
+  "Signed-out visitor: sign-in page > protected page redirects a visitor to sign in": {
+    "issues": [
+      {
+        "kind": "http-error",
+        "text": "401 GET http://localhost:3000/api/auth/me"
+      },
+      {
+        "kind": "console-error",
+        "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      },
+      {
+        "kind": "http-error",
+        "text": "401 POST http://localhost:3000/api/auth/refresh"
+      },
+      {
+        "kind": "console-error",
+        "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      }
+    ],
+    "unexpected": []
+  },
+  "Signed-out visitor: sign-in page > invalid password shows the generic message": {
+    "issues": [
+      {
+        "kind": "http-error",
+        "text": "401 POST http://localhost:3000/api/auth/login"
+      },
+      {
+        "kind": "console-error",
+        "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      }
+    ],
+    "unexpected": []
+  },
+  "Signed-out visitor: sign-in page > lockout message with countdown after repeated failures": {
+    "issues": [
+      {
+        "kind": "http-error",
+        "text": "401 POST http://localhost:3000/api/auth/login"
+      },
+      {
+        "kind": "console-error",
+        "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      },
+      {
+        "kind": "http-error",
+        "text": "401 POST http://localhost:3000/api/auth/login"
+      },
+      {
+        "kind": "console-error",
+        "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      },
+      {
+        "kind": "http-error",
+        "text": "401 POST http://localhost:3000/api/auth/login"
+      },
+      {
+        "kind": "console-error",
+        "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      },
+      {
+        "kind": "http-error",
+        "text": "401 POST http://localhost:3000/api/auth/login"
+      },
+      {
+        "kind": "console-error",
+        "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      },
+      {
+        "kind": "http-error",
+        "text": "423 POST http://localhost:3000/api/auth/login"
+      },
+      {
+        "kind": "console-error",
+        "text": "Failed to load resource: the server responded with a status of 423 (Locked)"
+      }
+    ],
+    "unexpected": []
+  },
+  "Signed-out visitor: sign-in page > valid sign in with Remember me lands on the dashboard; persistent refresh cookie": {
+    "issues": [],
+    "unexpected": []
+  },
+  "Signed-out visitor: sign-in page > forgot password -> email link -> reset -> sign in; reused and expired links rejected": {
+    "issues": [],
+    "unexpected": []
+  },
+  "Signed-out visitor: sign-in page > session expiry redirects to sign in with a message and returns to the previous page": {
+    "issues": [
+      {
+        "kind": "http-error",
+        "text": "401 GET http://localhost:3000/api/alerts/172"
+      },
+      {
+        "kind": "console-error",
+        "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      },
+      {
+        "kind": "http-error",
+        "text": "401 POST http://localhost:3000/api/auth/refresh"
+      },
+      {
+        "kind": "console-error",
+        "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      },
+      {
+        "kind": "http-error",
+        "text": "401 GET http://localhost:3000/api/machines?sort=severity&page=1"
+      },
+      {
+        "kind": "console-error",
+        "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      },
+      {
+        "kind": "http-error",
+        "text": "401 GET http://localhost:3000/api/notifications?limit=10"
+      },
+      {
+        "kind": "console-error",
+        "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      },
+      {
+        "kind": "http-error",
+        "text": "401 GET http://localhost:3000/api/system/status"
+      },
+      {
+        "kind": "console-error",
+        "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      },
+      {
+        "kind": "http-error",
+        "text": "401 POST http://localhost:3000/api/auth/refresh"
+      },
+      {
+        "kind": "console-error",
+        "text": "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+      }
+    ],
+    "unexpected": []
+  },
+  "sign-up journey: request -> verify via dev-mail -> pending -> Admin approves -> user sees only approved sites": {
+    "issues": [],
+    "unexpected": []
+  },
+  "Admin: every page and its main actions > Dashboard: KPI cards, machine cards, recent alerts, fleet chart": {
+    "issues": [],
+    "unexpected": []
+  },
+  "Admin: every page and its main actions > Machines: cards and table views, filters kept in the URL": {
+    "issues": [],
+    "unexpected": []
+  },
+  "Admin: every page and its main actions > Machine detail: range tabs, events table, acknowledge, CSV export": {
+    "issues": [],
+    "unexpected": []
+  },
+  "Admin: every page and its main actions > Alerts: filters, detail panel, assign, resolve with maintenance record": {
+    "issues": [],
+    "unexpected": []
+  },
+  "Admin: every page and its main actions > Nodes: list KPIs, detail, register with copy-once credentials": {
+    "issues": [],
+    "unexpected": []
+  },
+  "Admin: every page and its main actions > Reports: build, preview, CSV, print view": {
+    "issues": [],
+    "unexpected": []
+  },
+  "Admin: every page and its main actions > Settings: all 7 tabs render": {
+    "issues": [],
+    "unexpected": []
+  },
+  "Admin: every page and its main actions > Users: add, edit, reset, disable/enable, pending tab, audit log": {
+    "issues": [],
+    "unexpected": []
+  },
+  "Admin: every page and its main actions > Bell, account menu, profile, change password, sign out": {
+    "issues": [],
+    "unexpected": []
+  },
+  "Role checks in the browser > Viewer sees no action buttons anywhere": {
+    "issues": [],
+    "unexpected": []
+  },
+  "Role checks in the browser > Viewer and Engineer get the 403 page on Users, Settings and Audit log (direct URL)": {
+    "issues": [],
+    "unexpected": []
+  },
+  "Role checks in the browser > Engineer cannot open another site's machine (404 page)": {
+    "issues": [
+      {
+        "kind": "http-error",
+        "text": "404 GET http://localhost:3000/api/machines/19"
+      },
+      {
+        "kind": "console-error",
+        "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      }
+    ],
+    "unexpected": []
+  },
+  "Role checks in the browser > Engineer sees operate actions but no Administration menu": {
+    "issues": [],
+    "unexpected": []
+  },
+  "Role checks in the browser > Admin sees everything": {
+    "issues": [],
+    "unexpected": []
+  },
+  "Responsive layout (1440 / 1024 / 768) > no horizontal overflow at 1440px": {
+    "issues": [],
+    "unexpected": []
+  },
+  "Responsive layout (1440 / 1024 / 768) > no horizontal overflow at 1024px": {
+    "issues": [],
+    "unexpected": []
+  },
+  "Responsive layout (1440 / 1024 / 768) > no horizontal overflow at 768px": {
+    "issues": [],
+    "unexpected": []
+  },
+  "Dashboard, Machines, Machine detail, Alert centre and bell update live (no page refresh)": {
+    "issues": [],
+    "unexpected": []
+  },
+  "Broker failure: banner appears, app keeps working, recovers on its own": {
+    "issues": [],
+    "unexpected": []
+  }
+}

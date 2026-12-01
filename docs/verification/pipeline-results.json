@@ -1,0 +1,108 @@
+{
+  "at": "2026-12-01T17:11:50.281Z",
+  "measures": [
+    {
+      "timeout": 30,
+      "offlineAfterSec": 38,
+      "othersOffline": 0
+    },
+    {
+      "timeout": 60,
+      "offlineAfterSec": 68,
+      "othersOffline": 0
+    }
+  ],
+  "results": [
+    {
+      "module": "Simulator",
+      "check": "Scenario 'normal': all 24 nodes send telemetry, no Anomaly alerts raised",
+      "result": "PASS",
+      "evidence": "24 nodes, 476 telemetry rows, 0 new anomaly alerts in 40 s",
+      "notes": ""
+    },
+    {
+      "module": "Simulator",
+      "check": "A node that comes back online auto-resolves its Offline alert",
+      "result": "PASS",
+      "evidence": "open Offline alerts for AS-N-019: 0",
+      "notes": ""
+    },
+    {
+      "module": "Simulator",
+      "check": "Scenario 'anomaly': P-101 (AS-N-007) ramps up -> telemetry + Anomaly alert stored, machine status Anomaly",
+      "result": "PASS",
+      "evidence": "reached Anomaly after 18 s; 9 telemetry rows; alert 131",
+      "notes": ""
+    },
+    {
+      "module": "Simulator",
+      "check": "Scenario 'offline': the dropped node turns Offline, the others stay online",
+      "result": "PASS",
+      "evidence": "{\"timeout\":30,\"offlineAfterSec\":38,\"othersOffline\":0}",
+      "notes": ""
+    },
+    {
+      "module": "Settings",
+      "check": "Changing the heartbeat timeout changes when a node turns Offline (30 s vs 60 s)",
+      "result": "PASS",
+      "evidence": "timeout 30 s -> Offline after 38 s; timeout 60 s -> after 68 s (monitor ticks every 10 s)",
+      "notes": ""
+    },
+    {
+      "module": "Dashboard",
+      "check": "KPI Offline count reflects the offline node",
+      "result": "PASS",
+      "evidence": "{\"monitored\":24,\"healthy\":23,\"warning\":0,\"anomaly\":0,\"offline\":1}",
+      "notes": ""
+    },
+    {
+      "module": "Simulator",
+      "check": "Scenario 'mixed': P-101 Anomaly, F-201 and G-402 Warning/Anomaly as designed",
+      "result": "PASS",
+      "evidence": "{\"AS-N-012\":\"Warning\",\"AS-N-007\":\"Anomaly\",\"AS-N-003\":\"Warning\"} after 20 s",
+      "notes": ""
+    },
+    {
+      "module": "Offline sync",
+      "check": "Buffered events replayed after reconnect are recorded in the node's sync history",
+      "result": "PASS",
+      "evidence": "events_synced=4, outage 2026-12-01T17:10:51.713Z -> 2026-12-01T17:11:01.761Z",
+      "notes": ""
+    },
+    {
+      "module": "Offline sync",
+      "check": "Late telemetry keeps its original event_time (placed correctly on the chart timeline)",
+      "result": "PASS",
+      "evidence": "5 buffered rows; event_time gaps 10, 10, 10, 10 s; received together at 2026-12-01T17:11:41.746Z",
+      "notes": ""
+    },
+    {
+      "module": "Offline sync",
+      "check": "The alert raised during the outage is labelled 'Offline log sync' (one alert, not split)",
+      "result": "PASS",
+      "evidence": "[{\"id\":165,\"delivered_via\":\"Offline log sync\",\"windows\":10,\"severity\":\"Warning\"}]",
+      "notes": ""
+    },
+    {
+      "module": "Offline sync",
+      "check": "Machine chart series has points for the outage period (1 h range, 60 s buckets)",
+      "result": "PASS",
+      "evidence": "2 bucket(s) overlapping 2026-12-01T17:10:51.713Z..2026-12-01T17:11:01.761Z: [{\"t\":\"2026-12-01T17:10:00.000Z\",\"v\":0.0252225,\"max\":0.05008},{\"t\":\"2026-12-01T17:11:00.000Z\",\"v\":0.046214,\"max\":0.05716}]",
+      "notes": ""
+    },
+    {
+      "module": "Offline sync",
+      "check": "Events table (API) shows 'Offline log sync' in Delivered via",
+      "result": "PASS",
+      "evidence": "[{\"code\":\"A-2345\",\"deliveredVia\":\"Offline log sync\"},{\"code\":\"A-2329\",\"deliveredVia\":\"MQTT live\"}]",
+      "notes": ""
+    },
+    {
+      "module": "MQTT pipeline",
+      "check": "Duplicates (--duplicates re-sends ~10% with the same seq) are stored once",
+      "result": "PASS",
+      "evidence": "duplicate (node_id,seq) groups: telemetry 0, alert messages 0; simulator: [sim] 72 messages sent, 5 duplicates ",
+      "notes": ""
+    }
+  ]
+}
