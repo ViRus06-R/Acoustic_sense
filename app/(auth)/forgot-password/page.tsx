@@ -35,7 +35,7 @@ export default function ForgotPasswordPage() {
           <InfoBox tone="success" icon="check">
             {sent}
           </InfoBox>
-          <p className="text-[13px] text-muted">The link can be used once. Check your inbox (in this demo: the dev-mail folder) and follow the link.</p>
+          <p className="text-[13px] text-muted">The link can be used once. Check your inbox (and spam folder) and follow the link. In local development, emails are saved in the dev-mail folder.</p>
           <Link href="/login" className="inline-block text-sm font-semibold text-teal hover:underline">
             Back to sign in
           </Link>

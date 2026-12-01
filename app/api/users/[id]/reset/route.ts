@@ -17,5 +17,5 @@ export const POST = route({ roles: ["admin"] }, async (req, { user, params }) =>
   const mail = await sendPasswordLink(t, t.password_hash ? "reset" : "set");
   await revokeSessions(id, undefined, "admin_password_reset");
   await audit(user, "user.password_link_sent", t.email, { ip: clientIp(req) });
-  return NextResponse.json({ ok: true, devMail: `dev-mail/${mail.id}.eml` });
+  return NextResponse.json({ ok: true, devMail: mail.file ? `dev-mail/${mail.id}.eml` : null });
 });

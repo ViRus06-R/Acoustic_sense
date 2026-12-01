@@ -1,32 +1,32 @@
 {
-  "at": "2026-12-01T17:17:56.600Z",
+  "at": "2026-12-01T18:14:30.922Z",
   "results": [
     {
       "module": "Static checks",
       "check": "Type-check (tsc --noEmit, strict)",
       "result": "PASS",
-      "evidence": "exit 0, 0 errors, 5 s",
+      "evidence": "exit 0, 0 errors, 6 s",
       "notes": ""
     },
     {
       "module": "Static checks",
       "check": "Lint (eslint, next config)",
       "result": "PASS",
-      "evidence": "exit 0; 0 problems, 14 s",
+      "evidence": "exit 0; 0 problems, 12 s",
       "notes": ""
     },
     {
       "module": "Static checks",
       "check": "Unit + integration tests (vitest)",
       "result": "PASS",
-      "evidence": "exit 0; files: 5 passed (5); tests: 88 passed (88); 9 s",
+      "evidence": "exit 0; files: 5 passed (5); tests: 88 passed (88); 8 s",
       "notes": ""
     },
     {
       "module": "Static checks",
       "check": "Production build (next build; frontend and backend are one Next.js app)",
       "result": "PASS",
-      "evidence": "exit 0; 92 routes; 0 '[api] unhandled' log lines; 0 API routes not dynamic; 13 s",
+      "evidence": "exit 0; 92 routes; 0 '[api] unhandled' log lines; 0 API routes not dynamic; 14 s",
       "notes": "There is no separate backend build: route handlers are compiled by the same next build"
     }
   ]

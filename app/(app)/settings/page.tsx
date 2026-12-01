@@ -353,7 +353,7 @@ function NotificationsTab({ data }: { data: SettingsResponse }) {
   const v = s.value;
   const test = useMutation({
     mutationFn: () => api<{ file: string }>("/api/settings/test-notification", { method: "POST" }),
-    onSuccess: (r) => toast({ tone: "success", title: "Test email written to dev-mail/", body: r.file }),
+    onSuccess: (r) => toast({ tone: "success", title: "Test email sent", body: r.file ?? "Check the inbox of the address in your profile." }),
     onError: (e) => toast({ tone: "error", title: "Test failed", body: (e as Error).message }),
   });
   const sev = ["Warning", "Anomaly", "Offline"] as const;

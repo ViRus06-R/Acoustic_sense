@@ -69,7 +69,7 @@ export default function SignupSentPage() {
         <Button variant={email ? "secondary" : "primary"} className="h-11 w-full" loading={loading} disabled={left > 0 || (!email && !typed.includes("@"))} onClick={() => resend(email ?? typed)}>
           {left > 0 ? `Resend email in ${left}s` : email ? "Resend email" : "Send verification link"}
         </Button>
-        <p className="text-[13px] text-muted">Did not get it? Check your spam folder (in this demo: the dev-mail folder). The link can be used once.</p>
+        <p className="text-[13px] text-muted">Did not get it? Check your spam folder. The link can be used once. (In local development, emails are saved in the dev-mail folder.)</p>
         <div className="text-center">
           <Link href="/login" className="text-[13px] font-semibold text-teal hover:underline">
             Back to sign in

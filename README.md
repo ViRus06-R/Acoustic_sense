@@ -22,6 +22,8 @@ Final-year project, COMSATS University Islamabad, Wah Campus, 2026.
 
 **Requirements:** Node.js **24.7 or newer** (password hashing uses Node's built-in argon2id; tested on Node 26.13), npm, Python 3.10+. No Docker, PostgreSQL or Mosquitto install is needed for the demo.
 
+**Deploying to Vercel** (web app, API, sign-in and the self-registration flow with real email): see [docs/deploy-vercel.md](docs/deploy-vercel.md).
+
 ### One-time setup
 
 ```bash

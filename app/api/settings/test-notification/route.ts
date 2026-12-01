@@ -12,5 +12,5 @@ export const POST = route({ roles: ["admin"] }, async (_req, { user }) => {
   publish({ type: "notification", userId: user.id, title, body: text, severity: "Warning", alertId: null });
   const mail = await mailer().send({ to: user.email, subject: `[Acoustic Sense] ${title}`, text: `Hello ${user.name},\n\n${text}\n` });
   await audit(user, "settings.test_notification", user.email);
-  return NextResponse.json({ ok: true, file: `dev-mail/${mail.id}.eml` });
+  return NextResponse.json({ ok: true, file: mail.file ? `dev-mail/${mail.id}.eml` : null });
 });

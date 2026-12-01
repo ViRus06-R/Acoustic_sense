@@ -49,7 +49,7 @@ const nextConfig: NextConfig = {
     },
   },
   // Native/Node-only server packages are loaded at runtime instead of bundled.
-  serverExternalPackages: ["pg", "mqtt", "bcryptjs"],
+  serverExternalPackages: ["pg", "mqtt", "bcryptjs", "nodemailer"],
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
