@@ -1,4 +1,3 @@
-import { existsSync } from "node:fs";
 import { z } from "zod";
 
 /**
@@ -70,24 +69,15 @@ export function assertEnv(source: Record<string, string | undefined> = process.e
   return r.env;
 }
 
-/** Postgres URL for scripts and the server: the environment, or the local dev database outside production. */
+/**
+ * Postgres URL for scripts and the server: the environment, or the local dev database outside production.
+ * Call it when connecting, not at import time: `next build` imports every route with NODE_ENV=production
+ * and no runtime secrets, so the build phase gets the (unused) dev default instead of an error.
+ */
 export function databaseUrl(source: Record<string, string | undefined> = process.env): string {
   if (source.DATABASE_URL) return source.DATABASE_URL;
-  if (source.NODE_ENV === "production") throw new Error("DATABASE_URL must be set in production.");
-  return DEV_DATABASE_URL;
-}
-
-/** For CLI scripts (seed, sync-broker-users): read .env.local when present, without overriding real env vars. */
-export function loadLocalEnvFile(file = ".env.local") {
-  if (existsSync(file)) process.loadEnvFile(file);
-}
-
-/** For CLI scripts: a required variable, or exit with a message that names it (and never prints values). */
-export function requireVar(name: string, hint = ""): string {
-  const v = process.env[name];
-  if (!v) {
-    console.error(`[config] ${name} is not set.${hint ? " " + hint : ""}`);
-    process.exit(2);
+  if (source.NODE_ENV === "production" && source.NEXT_PHASE !== "phase-production-build") {
+    throw new Error("DATABASE_URL must be set in production.");
   }
-  return v;
+  return DEV_DATABASE_URL;
 }

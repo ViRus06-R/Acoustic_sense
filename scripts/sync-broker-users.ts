@@ -10,7 +10,8 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { Pool } from "pg";
-import { databaseUrl, loadLocalEnvFile, requireVar } from "../lib/server/env";
+import { databaseUrl } from "../lib/server/env";
+import { loadLocalEnvFile, requireVar } from "./cli-env";
 import { hashMqttPassword } from "../lib/server/nodes";
 
 const out = path.join(process.cwd(), "mosquitto");

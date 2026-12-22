@@ -4,6 +4,7 @@ Runs against a running stack (docker compose) through Nginx over HTTPS:
   BASE_URL             default https://localhost (in the compose e2e profile: https://nginx)
   DEMO_PASSWORD        the password the seed gave every demo account (required, never hard-coded)
   SELENIUM_REMOTE_URL  e.g. http://selenium:4444/wd/hub; when unset a local headless Chrome is used
+  CHROME_HOST_RULES    optional Chrome --host-resolver-rules, e.g. "MAP localhost nginx" (compose e2e profile)
   E2E_ADMIN / E2E_ENGINEER / E2E_VIEWER   demo account e-mails (defaults match scripts/seed.ts)
 """
 from __future__ import annotations
@@ -43,6 +44,12 @@ def driver(request):
     opts.add_argument("--no-sandbox")
     opts.add_argument("--disable-dev-shm-usage")
     opts.accept_insecure_certs = True  # demo stack uses a self-signed certificate
+    # In the compose e2e profile the browser must use the same origin as a human (APP_URL, e.g.
+    # https://localhost) or the app's CSRF origin check rightly blocks the sign-in. This maps that host
+    # to the nginx container without touching DNS or the app.
+    rules = os.environ.get("CHROME_HOST_RULES", "")
+    if rules:
+        opts.add_argument(f"--host-resolver-rules={rules}")
     d = webdriver.Remote(command_executor=REMOTE, options=opts) if REMOTE else webdriver.Chrome(options=opts)
     d.set_page_load_timeout(60)
     yield d

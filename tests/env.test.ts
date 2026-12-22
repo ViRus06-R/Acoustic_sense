@@ -66,5 +66,7 @@ describe("runtime env validation", () => {
     expect(databaseUrl({})).toBe(DEV_DATABASE_URL);
     expect(databaseUrl({ DATABASE_URL: prod.DATABASE_URL, NODE_ENV: "production" })).toBe(prod.DATABASE_URL);
     expect(() => databaseUrl({ NODE_ENV: "production" })).toThrow(/DATABASE_URL/);
+    // `next build` imports routes with NODE_ENV=production but no runtime secrets: must not throw there.
+    expect(databaseUrl({ NODE_ENV: "production", NEXT_PHASE: "phase-production-build" })).toBe(DEV_DATABASE_URL);
   });
 });

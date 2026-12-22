@@ -8,7 +8,8 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { Pool, type PoolClient } from "pg";
 import { hashPassword } from "../lib/server/password-hash";
-import { databaseUrl, loadLocalEnvFile } from "../lib/server/env";
+import { databaseUrl } from "../lib/server/env";
+import { loadLocalEnvFile } from "./cli-env";
 import { SCHEMA_SQL } from "../lib/server/schema.sql";
 import { classifySeverity, DEFAULT_DETECTION } from "../lib/shared/domain";
 

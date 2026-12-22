@@ -9,12 +9,10 @@ types.setTypeParser(20, (v) => parseInt(v, 10));
 type G = typeof globalThis & { __asPool?: Pool; __asReady?: Promise<void> };
 const g = globalThis as G;
 
-export const DATABASE_URL = databaseUrl();
-
 export function pool(): Pool {
   if (!g.__asPool) {
     g.__asPool = new Pool({
-      connectionString: DATABASE_URL,
+      connectionString: databaseUrl(), // resolved on first use, not at import (see env.ts)
       max: Number(process.env.DB_POOL_MAX ?? 4),
       idleTimeoutMillis: 30_000,
     });

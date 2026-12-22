@@ -11,7 +11,8 @@ import { createHash, randomBytes } from "node:crypto";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { Pool } from "pg";
-import { databaseUrl, loadLocalEnvFile } from "../lib/server/env";
+import { databaseUrl } from "../lib/server/env";
+import { loadLocalEnvFile } from "./cli-env";
 import { SCHEMA_SQL } from "../lib/server/schema.sql";
 
 function arg(name: string) {
