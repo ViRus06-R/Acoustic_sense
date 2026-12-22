@@ -12,7 +12,8 @@ import mqtt from "mqtt";
 const BASE = process.env.APP_URL_TEST ?? "http://localhost:3000";
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1")), "..", "..");
 const MAIL = path.join(ROOT, "dev-mail");
-const PW = "AcousticDemo#2026";
+const PW = process.env.DEMO_PASSWORD;
+if (!PW) throw new Error("Set DEMO_PASSWORD (the value used by npm run seed).");
 const U = {
   admin: "hamza.ranjha@acousticsense.local",
   eng: "faaiz.khan@acousticsense.local", // Wah Plant only
@@ -101,7 +102,7 @@ async function waitMail(to, after, pathRe) {
 }
 
 async function mqttPublish(messages) {
-  const c = mqtt.connect("mqtt://127.0.0.1:1883", { username: "simulator", password: "dev-simulator-password", clientId: `qa-${RUN}` });
+  const c = mqtt.connect("mqtt://127.0.0.1:1883", { username: process.env.SIM_MQTT_USERNAME ?? "simulator", password: process.env.SIM_MQTT_PASSWORD, clientId: `qa-${RUN}` });
   await new Promise((res, rej) => {
     c.once("connect", res);
     c.once("error", rej);

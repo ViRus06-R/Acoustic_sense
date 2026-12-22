@@ -8,10 +8,14 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { Pool, type PoolClient } from "pg";
 import { hashPassword } from "../lib/server/password-hash";
+import { databaseUrl } from "../lib/server/env";
+import { loadLocalEnvFile } from "./cli-env";
 import { SCHEMA_SQL } from "../lib/server/schema.sql";
 import { classifySeverity, DEFAULT_DETECTION } from "../lib/shared/domain";
 
-export const DEMO_PASSWORD = process.env.DEMO_PASSWORD ?? "AcousticDemo#2026";
+// Demo accounts password: from the environment only (.env.local, .env or a CI credential), never from code.
+loadLocalEnvFile();
+export const DEMO_PASSWORD = process.env.DEMO_PASSWORD ?? "";
 
 interface FleetNode {
   id: string;
@@ -66,7 +70,11 @@ const ACTIONS: [string, string][] = [
 
 async function main() {
   const reset = process.argv.includes("--reset");
-  const pool = new Pool({ connectionString: process.env.DATABASE_URL ?? "postgres://postgres:postgres@127.0.0.1:5432/postgres", max: 1 });
+  if (!DEMO_PASSWORD) {
+    console.error("[seed] DEMO_PASSWORD is not set. Put DEMO_PASSWORD=<a strong password> in .env.local (or .env for Docker) and re-run.");
+    process.exit(2);
+  }
+  const pool = new Pool({ connectionString: databaseUrl(), max: 1 });
   const c = await pool.connect();
   try {
     console.log("[seed] applying schema");
@@ -81,7 +89,7 @@ async function main() {
     // Planner statistics for the freshly loaded data (the local PGlite server has no autovacuum daemon,
     // and without statistics 30-day report queries pick very slow plans).
     await c.query("ANALYZE");
-    console.log(`\n[seed] done. Demo password for all accounts: ${DEMO_PASSWORD}  (DEMO ONLY)`);
+    console.log("\n[seed] done. All demo accounts use the password in DEMO_PASSWORD (not printed).");
     for (const u of USERS) console.log(`        ${u.role.padEnd(8)} ${u.email}${u.status === "disabled" ? "  (disabled)" : ""}`);
   } finally {
     c.release();

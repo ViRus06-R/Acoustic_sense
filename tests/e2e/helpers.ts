@@ -3,7 +3,9 @@ import path from "node:path";
 import { expect, type Locator, type Page, type TestInfo } from "@playwright/test";
 import pg from "pg";
 
-export const PW = "AcousticDemo#2026";
+// Demo password from the environment (the same DEMO_PASSWORD the seed used); never hard-coded.
+export const PW = process.env.DEMO_PASSWORD ?? "";
+if (!PW) throw new Error("Set DEMO_PASSWORD (the value used by npm run seed) before running the e2e tests.");
 export const USERS = {
   admin: "hamza.ranjha@acousticsense.local",
   engineer: "faaiz.khan@acousticsense.local", // Wah Plant only

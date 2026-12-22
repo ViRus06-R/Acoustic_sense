@@ -29,7 +29,7 @@ Final-year project, COMSATS University Islamabad, Wah Campus, 2026.
 ```bash
 npm install
 python -m pip install paho-mqtt
-cp .env.example .env.local          # demo defaults work as-is (AUTH_SECRET may stay empty in development)
+cp .env.example .env.local          # then set DEMO_PASSWORD (required by the seed); AUTH_SECRET may stay empty in development
 ```
 
 ### Every time (five terminals, in this order)
@@ -77,7 +77,7 @@ Results and evidence are summarised in [VERIFICATION_REPORT.md](VERIFICATION_REP
 
 ### Demo accounts (DEMO ONLY)
 
-All accounts use the password **`AcousticDemo#2026`**.
+All accounts use the password you set in `DEMO_PASSWORD` before seeding (see `.env.example`).
 
 | Name | Email | Role | Sites |
 |---|---|---|---|

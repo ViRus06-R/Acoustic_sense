@@ -12,7 +12,7 @@ BASE = "http://localhost:3000"
 MAIL = r"D:\acoustic_sense\dev-mail"
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs", "video", "raw")
 W, H = 1440, 900
-ADMIN = ("hamza.ranjha@acousticsense.local", "AcousticDemo#2026")
+ADMIN = ("hamza.ranjha@acousticsense.local", os.environ["DEMO_PASSWORD"])  # demo password from env, never hard-coded
 NEW = ("Nadia Hassan", f"nadia.hassan{int(time.time()) % 10000}@wahplant.pk", "Gearbox&Bearing-77")
 failures = []
 

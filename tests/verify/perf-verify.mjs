@@ -10,7 +10,7 @@ import { chromium } from "@playwright/test";
 
 const BASE = process.env.PERF_BASE ?? "http://localhost:3000";
 const H = { "x-requested-with": "acoustic-sense", "content-type": "application/json", "x-forwarded-for": "10.251.0.1" };
-const login = await fetch(BASE + "/api/auth/login", { method: "POST", headers: H, body: JSON.stringify({ email: "hamza.ranjha@acousticsense.local", password: "AcousticDemo#2026" }) });
+const login = await fetch(BASE + "/api/auth/login", { method: "POST", headers: H, body: JSON.stringify({ email: "hamza.ranjha@acousticsense.local", password: process.env.DEMO_PASSWORD }) });
 if (login.status !== 200) throw new Error("login failed " + login.status);
 const cookie = login.headers.getSetCookie().map((c) => c.split(";")[0]).join("; ");
 const to = new Date().toISOString();
@@ -62,7 +62,7 @@ const loads = [];
 for (let i = 0; i < 4; i++) {
   const ctx = await browser.newContext();
   const page = await ctx.newPage();
-  await page.request.post(BASE + "/api/auth/login", { data: { email: "hamza.ranjha@acousticsense.local", password: "AcousticDemo#2026" }, headers: H });
+  await page.request.post(BASE + "/api/auth/login", { data: { email: "hamza.ranjha@acousticsense.local", password: process.env.DEMO_PASSWORD }, headers: H });
   const t0 = Date.now();
   await page.goto(BASE + "/");
   await page.locator('xpath=//div[normalize-space(text())="Monitored"]/following-sibling::div[1]').first().waitFor();

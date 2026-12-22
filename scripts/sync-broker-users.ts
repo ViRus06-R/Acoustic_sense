@@ -4,18 +4,23 @@
  * Then reload Mosquitto (e.g. `kill -HUP <pid>` or restart the service).
  *
  * Node passwords are stored only as Mosquitto-compatible $7$ hashes, so they are copied as-is.
- * Two service accounts are added: the backend (read all) and the simulator (dev credential).
+ * Two service accounts are added: the backend (read all) and the simulator (development only). Their
+ * passwords are read from MQTT_PASSWORD and SIM_MQTT_PASSWORD; the script refuses to run without them.
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { Pool } from "pg";
+import { databaseUrl } from "../lib/server/env";
+import { loadLocalEnvFile, requireVar } from "./cli-env";
 import { hashMqttPassword } from "../lib/server/nodes";
 
 const out = path.join(process.cwd(), "mosquitto");
 const prefix = process.env.TOPIC_PREFIX ?? "acousticsense";
 
+loadLocalEnvFile();
+
 async function main() {
-  const pool = new Pool({ connectionString: process.env.DATABASE_URL ?? "postgres://postgres:postgres@127.0.0.1:5432/postgres", max: 1 });
+  const pool = new Pool({ connectionString: databaseUrl(), max: 1 });
   const nodes = (
     await pool.query<{ id: string; slug: string; mqtt_password_hash: string | null }>(
       "SELECT n.id, s.slug, n.mqtt_password_hash FROM nodes n JOIN sites s ON s.id = n.site_id WHERE n.decommissioned_at IS NULL ORDER BY n.id",
@@ -23,10 +28,11 @@ async function main() {
   ).rows;
   await pool.end();
 
+  // Service-account passwords come from the environment only (no defaults in code).
   const backendUser = process.env.MQTT_USERNAME || "acoustic-backend";
-  const backendPass = process.env.MQTT_PASSWORD || "dev-backend-password";
+  const backendPass = requireVar("MQTT_PASSWORD", "Set it in .env.local (see .env.example).");
   const simUser = process.env.SIM_MQTT_USERNAME || "simulator";
-  const simPass = process.env.SIM_MQTT_PASSWORD || "dev-simulator-password";
+  const simPass = requireVar("SIM_MQTT_PASSWORD", "Set it in .env.local (see .env.example).");
 
   const passwd: string[] = [`${backendUser}:${await hashMqttPassword(backendPass)}`, `${simUser}:${await hashMqttPassword(simPass)}`];
   const acl: string[] = [

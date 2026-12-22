@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { apiLogin, monitor, noHorizontalOverflow, shot, vis } from "./helpers";
+import { apiLogin, monitor, noHorizontalOverflow, PW, shot, vis } from "./helpers";
 
 test.describe("System states", () => {
   test("loading skeleton while data loads", async ({ page }) => {
@@ -78,7 +78,7 @@ test.describe("Basic accessibility", () => {
     await shot(page, "07-keyboard-focus-email");
     await page.keyboard.type("usman.ali@acousticsense.local");
     await page.keyboard.press("Tab");
-    await page.keyboard.type("AcousticDemo#2026");
+    await page.keyboard.type(PW);
     await page.keyboard.press("Enter");
     await page.waitForURL((u) => u.pathname === "/");
   });

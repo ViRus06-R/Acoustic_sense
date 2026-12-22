@@ -11,8 +11,8 @@ npm run broker:sync-users
 This writes:
 
 - `mosquitto/passwd`: one line per active node (`AS-N-007:$7$...`), plus two service accounts:
-  - `acoustic-backend` (password from `MQTT_PASSWORD`, default `dev-backend-password`): read-only on `acousticsense/#`
-  - `simulator` (password from `SIM_MQTT_PASSWORD`, default `dev-simulator-password`): may publish for all nodes (development only)
+  - `acoustic-backend` (password from `MQTT_PASSWORD`, required): read-only on `acousticsense/#`
+  - `simulator` (password from `SIM_MQTT_PASSWORD`, required): may publish for all nodes (development only)
 - `mosquitto/acl`: each node may write **only** `acousticsense/{site}/{node}/alert` and `.../telemetry`.
 
 Node passwords are stored in the database only as Mosquitto-compatible hashes (`$7$`, PBKDF2-SHA512), so the script copies them without ever seeing the plain password. Re-run the script after registering a node, rotating credentials or decommissioning a node, then reload Mosquitto (`kill -HUP <pid>` on Linux, or restart the service on Windows).
@@ -57,9 +57,9 @@ In `.env.local`:
 
 ```
 MQTT_USERNAME=acoustic-backend
-MQTT_PASSWORD=dev-backend-password
+MQTT_PASSWORD=<a random password, never committed>
 ```
 
 Then in **Settings > MQTT and broker** set host and port (8883) and tick **Use TLS**. The backend reconnects without a restart. Use **Test connection** first.
 
-Run the simulator with its dev credential: `python scripts/simulator.py --username simulator --password dev-simulator-password`.
+Run the simulator with its credential from the environment: set `SIM_MQTT_PASSWORD`, then `python scripts/simulator.py --username simulator`.

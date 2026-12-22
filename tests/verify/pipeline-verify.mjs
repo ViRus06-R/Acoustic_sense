@@ -51,7 +51,7 @@ const machineStatus = async (nodeId) => (await sql("SELECT m.status FROM machine
 
 async function main() {
   await db.connect();
-  const login = await fetch(BASE + "/api/auth/login", { method: "POST", headers: { "x-requested-with": "acoustic-sense", "content-type": "application/json", "x-forwarded-for": "10.250.0.1" }, body: JSON.stringify({ email: "hamza.ranjha@acousticsense.local", password: "AcousticDemo#2026" }) });
+  const login = await fetch(BASE + "/api/auth/login", { method: "POST", headers: { "x-requested-with": "acoustic-sense", "content-type": "application/json", "x-forwarded-for": "10.250.0.1" }, body: JSON.stringify({ email: "hamza.ranjha@acousticsense.local", password: process.env.DEMO_PASSWORD }) });
   cookie = login.headers.getSetCookie().map((c) => c.split(";")[0]).join("; ");
   const det = (await api("GET", "/api/settings")).json.settings.detection;
 
