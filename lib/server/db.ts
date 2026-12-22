@@ -1,5 +1,6 @@
 import { Pool, type PoolClient, types } from "pg";
 import { SCHEMA_SQL } from "./schema.sql";
+import { databaseUrl } from "./env";
 
 // numeric / int8 -> JS numbers
 types.setTypeParser(1700, (v) => parseFloat(v));
@@ -8,7 +9,7 @@ types.setTypeParser(20, (v) => parseInt(v, 10));
 type G = typeof globalThis & { __asPool?: Pool; __asReady?: Promise<void> };
 const g = globalThis as G;
 
-export const DATABASE_URL = process.env.DATABASE_URL ?? "postgres://postgres:postgres@127.0.0.1:5432/postgres";
+export const DATABASE_URL = databaseUrl();
 
 export function pool(): Pool {
   if (!g.__asPool) {

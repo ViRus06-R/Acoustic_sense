@@ -1,0 +1,35 @@
+# Code owners for ViRus06-R/Acoustic_sense. GitHub requests these reviewers automatically, and with
+# "Require review from Code Owners" on main a PR cannot merge without one of them approving.
+# The PR author cannot approve their own PR, so every file owned by both people is always reviewed by
+# the other one. That is what keeps the MQTT contract and the API in sync between the two sides.
+# Later rules win.
+
+# Default: application code (Hamza)
+*                               @ViRus06-R
+
+# DevOps layer: containers, CI, monitoring, secrets tooling (Faaiz)
+/Dockerfile                     @faaizkhanM
+/.dockerignore                  @faaizkhanM
+/docker-compose.yml             @faaizkhanM
+/Jenkinsfile                    @faaizkhanM
+/.github/                       @faaizkhanM
+/nginx/                         @faaizkhanM
+/mosquitto/                     @faaizkhanM
+/grafana/                       @faaizkhanM
+/db/                            @faaizkhanM
+/scripts/ci/                    @faaizkhanM
+/tests/selenium/                @faaizkhanM
+/.env.docker.example            @faaizkhanM
+
+# Shared contracts: changed by one, reviewed by the other
+/docs/mqtt-contract.md          @ViRus06-R @faaizkhanM
+/lib/server/ingest.ts           @ViRus06-R @faaizkhanM
+/lib/shared/settings-schema.ts  @ViRus06-R @faaizkhanM
+/scripts/simulator.py           @ViRus06-R @faaizkhanM
+/scripts/fleet.json             @ViRus06-R @faaizkhanM
+/tests/contract/                @ViRus06-R @faaizkhanM
+/app/api/                       @ViRus06-R @faaizkhanM
+/lib/server/http.ts             @ViRus06-R @faaizkhanM
+/lib/server/env.ts              @ViRus06-R @faaizkhanM
+/.env.example                   @ViRus06-R @faaizkhanM
+/.github/CODEOWNERS             @ViRus06-R @faaizkhanM

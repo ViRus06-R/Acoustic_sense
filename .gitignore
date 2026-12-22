@@ -47,3 +47,30 @@ next-env.d.ts
 /mosquitto/acl
 !.env.example
 /.qa/
+
+# --- Acoustic Sense DevOps kit ---
+# Real secrets: only templates are tracked
+.env
+.env.*
+!.env.example
+!.env.docker.example
+*.pem
+*.key
+*.crt
+*.p12
+mosquitto/passwd
+mosquitto/acl
+nginx/certs/
+# Local database dumps and data
+/backups/
+*.sql.gz
+*.dump
+*.sqlite
+/.data/
+# Build, test and CI artifacts
+/reports/
+/.qa/
+/coverage/
+__pycache__/
+.pytest_cache/
+.ruff_cache/

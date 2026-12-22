@@ -11,12 +11,15 @@ import { createHash, randomBytes } from "node:crypto";
 import { mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { Pool } from "pg";
+import { databaseUrl, loadLocalEnvFile } from "../lib/server/env";
 import { SCHEMA_SQL } from "../lib/server/schema.sql";
 
 function arg(name: string) {
   const i = process.argv.indexOf(`--${name}`);
   return i > 0 ? process.argv[i + 1] : undefined;
 }
+
+loadLocalEnvFile();
 
 async function main() {
   const email = arg("email")?.trim().toLowerCase();
@@ -25,7 +28,7 @@ async function main() {
     console.error('Usage: npm run create-admin -- --email you@example.com --name "Full Name"');
     process.exit(2);
   }
-  const pool = new Pool({ connectionString: process.env.DATABASE_URL ?? "postgres://postgres:postgres@127.0.0.1:5432/postgres", max: 1 });
+  const pool = new Pool({ connectionString: databaseUrl(), max: 1 });
   const c = await pool.connect();
   try {
     await c.query(SCHEMA_SQL);

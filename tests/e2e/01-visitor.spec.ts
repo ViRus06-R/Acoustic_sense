@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { apiLogin, createUser, freshIp, mailLink, monitor, shot, sql, vis } from "./helpers";
+import { apiLogin, createUser, freshIp, mailLink, monitor, PW, shot, sql, vis } from "./helpers";
 
 test.describe("Signed-out visitor: sign-in page", () => {
   test("sign in page renders with all controls", async ({ page }, info) => {
@@ -68,7 +68,7 @@ test.describe("Signed-out visitor: sign-in page", () => {
     const m = monitor(page);
     await page.goto("/login");
     await vis(page.getByLabel("Email")).fill("usman.ali@acousticsense.local");
-    await vis(page.getByLabel("Password", { exact: true })).fill("AcousticDemo#2026");
+    await vis(page.getByLabel("Password", { exact: true })).fill(PW);
     await page.getByText("Remember me on this device").click();
     await page.getByRole("button", { name: "Sign in" }).click();
     await page.waitForURL((u) => u.pathname === "/");
@@ -136,7 +136,7 @@ test.describe("Signed-out visitor: sign-in page", () => {
     expect(next).toMatch(/^\/(alerts|machines)/); // the page the user was on when the session ended
     await shot(page, "01-session-expired");
     await vis(page.getByLabel("Email")).fill("faaiz.khan@acousticsense.local");
-    await vis(page.getByLabel("Password", { exact: true })).fill("AcousticDemo#2026");
+    await vis(page.getByLabel("Password", { exact: true })).fill(PW);
     await page.getByRole("button", { name: "Sign in" }).click();
     await page.waitForURL((u) => u.pathname + u.search === next);
     await m.verify(info, ["401 GET", "401 POST", "/api/auth/refresh"]);
@@ -152,7 +152,7 @@ test.describe("Signed-out visitor: sign-in page", () => {
   test("disabled account gets a clear message", async ({ page }) => {
     await page.goto("/login");
     await vis(page.getByLabel("Email")).fill("bilal.ahmed@acousticsense.local");
-    await vis(page.getByLabel("Password", { exact: true })).fill("AcousticDemo#2026");
+    await vis(page.getByLabel("Password", { exact: true })).fill(PW);
     await page.getByRole("button", { name: "Sign in" }).click();
     await expect(page.getByText("Account disabled. Contact your administrator.")).toBeVisible();
     await shot(page, "01-login-disabled");

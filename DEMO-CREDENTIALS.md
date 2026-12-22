@@ -2,7 +2,7 @@
 
 App URL: http://localhost:3000/login
 
-All accounts use the same password: **`AcousticDemo#2026`**
+All accounts use the password you set in `DEMO_PASSWORD` (in `.env.local`, or `.env` for Docker) before running `npm run seed`. It is not stored in the repository.
 
 | Name | Email | Role | Sites | Can sign in? |
 |---|---|---|---|---|
@@ -22,7 +22,7 @@ All accounts use the same password: **`AcousticDemo#2026`**
 ## Notes
 
 - Five wrong passwords in a row lock the account for 15 minutes. As Admin, go to **Users** and click **Unlock** to clear it.
-- `npm run seed -- --reset` sets every password back to `AcousticDemo#2026` and unlocks all accounts.
-- To use a different demo password, set `DEMO_PASSWORD` in `.env.local` before seeding.
+- `npm run seed -- --reset` sets every password back to `DEMO_PASSWORD` and unlocks all accounts.
+- The seed refuses to run without `DEMO_PASSWORD`; there is no built-in default.
 - New users created on the Users page get an email link instead of a password. The emails are saved in `dev-mail/*.eml`.
 - These are local demo accounts only. Don't reuse this password anywhere real.

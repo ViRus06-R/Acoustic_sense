@@ -11,7 +11,7 @@ describe("password policy", () => {
     expect(checkPasswordPolicy("short1!", DEFAULT_POLICY).ok).toBe(false);
     expect(checkPasswordPolicy("longenoughpassword", DEFAULT_POLICY).ok).toBe(false);
     expect(checkPasswordPolicy("longenough123", DEFAULT_POLICY).ok).toBe(false);
-    expect(checkPasswordPolicy("AcousticDemo#2026", DEFAULT_POLICY).ok).toBe(true);
+    expect(checkPasswordPolicy("Turbine#Check-2026", DEFAULT_POLICY).ok).toBe(true);
   });
   it("follows the configured policy", () => {
     const relaxed = { minLength: 8, requireNumber: false, requireSymbol: false };

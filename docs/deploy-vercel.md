@@ -51,7 +51,7 @@ DATABASE_URL="postgres://...-pooler.../neondb?sslmode=require" APP_URL="https://
   npm run create-admin -- --email you@example.com --name "Your Name"
 ```
 
-It prints a one-time set-password link (valid 24 h). Or load the full demo data instead (24 machines, 30 days of history, demo users with password `AcousticDemo#2026`):
+It prints a one-time set-password link (valid 24 h). Or load the full demo data instead (24 machines, 30 days of history, demo users with the password from `DEMO_PASSWORD`):
 
 ```bash
 DATABASE_URL="postgres://...neon..." npm run seed -- --reset

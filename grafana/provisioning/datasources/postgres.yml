@@ -1,0 +1,18 @@
+# Provisioned at Grafana start-up. Read-only role; password from the GRAFANA_DB_PASSWORD env var.
+apiVersion: 1
+datasources:
+  - name: Acoustic Sense DB
+    uid: acoustic-sense-pg
+    type: grafana-postgresql-datasource
+    access: proxy
+    url: db:5432
+    user: grafana_ro
+    isDefault: true
+    editable: false
+    jsonData:
+      database: acoustic_sense
+      sslmode: disable
+      postgresVersion: 1700
+      maxOpenConns: 5
+    secureJsonData:
+      password: ${GRAFANA_DB_PASSWORD}
